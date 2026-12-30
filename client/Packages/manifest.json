@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.dfritcher.lanternloop.core": "file:../../shared/com.dfritcher.lanternloop.core",
     "com.unity.ai.assistant": "2.23.0-pre.2",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.ai.navigation": "2.0.9",
@@ -48,5 +49,6 @@
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0"
-  }
+  },
+  "testables": ["com.dfritcher.lanternloop.core"]
 }
