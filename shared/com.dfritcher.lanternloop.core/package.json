@@ -1,0 +1,7 @@
+{
+  "name": "com.dfritcher.lanternloop.core",
+  "version": "0.1.0",
+  "displayName": "Lantern Loop Core",
+  "description": "Engine-free rules, API contracts and connection recovery, shared by the Unity client and the server.",
+  "unity": "2022.3"
+}

@@ -1,0 +1,11 @@
+{
+    "name": "LanternLoop.Core.Tests",
+    "rootNamespace": "LanternLoop.Core.Tests",
+    "references": ["LanternLoop.Core"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+.idea/
+*.user
+
+# Unity project in client/
+/client/Library/
+/client/Temp/
+/client/Logs/
+/client/Obj/
+/client/UserSettings/
+/client/[Bb]uild*/
+/client/*.csproj
+/client/*.sln
+/client/*.slnx
+*.apk
+*.aab
+*.keystore

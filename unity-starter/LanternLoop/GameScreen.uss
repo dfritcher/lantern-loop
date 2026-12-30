@@ -1,0 +1,76 @@
+.screen {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgb(24, 28, 48);
+    color: rgb(245, 240, 225);
+}
+
+.title {
+    font-size: 36px;
+    -unity-font-style: bold;
+}
+
+.stats {
+    flex-direction: row;
+    margin: 12px;
+}
+
+.stat {
+    font-size: 22px;
+    margin: 0 16px;
+}
+
+.board {
+    width: 420px;
+    height: 420px;
+}
+
+.board-row {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.cell {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 3px;
+    align-items: center;
+    justify-content: center;
+}
+
+.space {
+    background-color: rgb(52, 60, 96);
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.space--current {
+    background-color: rgb(255, 190, 80);
+    color: rgb(24, 28, 48);
+    -unity-font-style: bold;
+}
+
+.message {
+    height: 56px;
+    max-width: 420px;
+    margin: 12px;
+    font-size: 18px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.roll {
+    width: 240px;
+    height: 56px;
+    font-size: 22px;
+    border-radius: 12px;
+    color: rgb(24, 28, 48);
+    background-color: rgb(255, 190, 80);
+}
+
+.drop {
+    margin-top: 16px;
+    font-size: 16px;
+}

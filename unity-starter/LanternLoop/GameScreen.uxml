@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="GameScreen.uss" />
+    <ui:VisualElement name="screen" class="screen">
+        <ui:Label text="Lantern Loop" class="title" />
+        <ui:VisualElement class="stats">
+            <ui:Label name="coins" text="0 coins" class="stat" />
+            <ui:Label name="rolls" text="Rolls: 0" class="stat" />
+        </ui:VisualElement>
+        <ui:VisualElement name="board" class="board" />
+        <ui:Label name="message" text="" class="message" />
+        <ui:Button name="roll" text="Roll" class="roll" />
+        <ui:Toggle name="dropConnection" text="Lose the connection on my next roll" class="drop" />
+    </ui:VisualElement>
+</ui:UXML>

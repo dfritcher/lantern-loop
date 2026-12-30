@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LanternLoop.Core/LanternLoop.Core.csproj" />
+  <Project Path="LanternLoop.Server/LanternLoop.Server.csproj" />
+  <Project Path="LanternLoop.Tests/LanternLoop.Tests.csproj" />
+</Solution>
