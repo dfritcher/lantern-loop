@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 namespace LanternLoop.Client
 {
     /// <summary>Shows the session. Rules, retries and recovery live in LanternLoop.Core.</summary>
-    [RequireComponent(typeof(UIDocument))]
+    [RequireComponent(typeof(PanelRenderer))]
     public sealed class GameScreen : MonoBehaviour
     {
         [SerializeField] private string serverUrl = "http://localhost:5080";
@@ -21,16 +21,26 @@ namespace LanternLoop.Client
         private Label _message;
         private Button _roll;
         private Toggle _drop;
+        private PanelRenderer _panel;
+        private int _uiVersion;
+        private bool _started;
 
         private void Awake()
         {
             _api = new UnityGameApi(serverUrl);
             _session = new GameSession(_api, new PlayerPrefsSave(), WaitBeforeRetryAsync);
+            _panel = GetComponent<PanelRenderer>();
+            _panel.RegisterUIReloadCallback(OnUIReload);
         }
 
-        private void OnEnable()
+        private void OnDestroy() => _panel.UnregisterUIReloadCallback(OnUIReload);
+
+        // Unity calls this when the UI is ready, and again if the UXML is reloaded.
+        private async void OnUIReload(PanelRenderer panel, VisualElement root, int version)
         {
-            VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+            if (version == _uiVersion) return;
+            _uiVersion = version;
+
             _coins = root.Q<Label>("coins");
             _rolls = root.Q<Label>("rolls");
             _message = root.Q<Label>("message");
@@ -38,11 +48,12 @@ namespace LanternLoop.Client
             _drop = root.Q<Toggle>("dropConnection");
             BuildBoard(root.Q<VisualElement>("board"));
             _roll.clicked += OnRollClicked;
+            Refresh();
+
+            if (_started) return;
+            _started = true;
+            await RunAsync("Connecting...", ConnectAsync);
         }
-
-        private void OnDisable() => _roll.clicked -= OnRollClicked;
-
-        private async void Start() => await RunAsync("Connecting...", ConnectAsync);
 
         private async void OnRollClicked()
         {

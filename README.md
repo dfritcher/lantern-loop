@@ -27,7 +27,7 @@ The server tests start the real server on a free port with a real SQLite file. T
 
 ## Set up the Unity client (first time only)
 
-Needs Unity 6 or newer.
+Needs Unity 6000.7.1f1 (Unity 6.7), the version the project is saved in.
 
 1. In Unity Hub, create a project named `client` inside this folder.
 2. Open `client/Packages/manifest.json`. Add this line inside `dependencies`:
@@ -39,7 +39,7 @@ Needs Unity 6 or newer.
        "testables": ["com.dfritcher.lanternloop.core"]
 
 3. Move `unity-starter/LanternLoop` into `client/Assets`, then delete `unity-starter`.
-4. In an empty scene, choose **GameObject > UI Toolkit > UI Document**. Set its Source Asset to `GameScreen`.
+4. In an empty scene, choose **GameObject > UI Toolkit > Panel Renderer**. Set its Source Asset to `GameScreen`.
 5. Add the `GameScreen` script to the same object.
 6. Start the server, then press Play.
 
